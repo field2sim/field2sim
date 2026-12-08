@@ -22,7 +22,7 @@ Design: 18 profile conditions × two RX anchors (`-95` and `-100` dBm) × six Tx
 | `results/plots/calibrated-z1-*` | PRR and RSSI plots |
 | `scripts/` | Case generation, inspection, sequential execution, analysis, and plotting scripts |
 
-The CSC files are published byte-for-byte as executed, so their SHA-256 digests can be checked against `generated/inspection-calibrated-z1.json`. They therefore contain the absolute log paths of the original execution machine. Regenerating the cases elsewhere writes local paths and produces different digests while leaving the radio parameters unchanged.
+The CSC files are published byte-for-byte as executed, so their SHA-256 digests can be checked against `generated/inspection-calibrated-z1.json`. They therefore contain the absolute log paths of the original execution machine. Regenerating the cases elsewhere writes local paths and produces different digests while leaving the radio parameters unchanged. To run the cases on your own machine, regenerate them with `scripts/generate-cases.js` (see [Reproduction](#reproduction)) instead of opening the published CSC files directly; the published files are the record of what was executed.
 
 ## Condition provenance
 
@@ -68,7 +68,7 @@ python3 scripts/analyze-calibrated.py
 python3 scripts/plot-calibrated.py
 ```
 
-Set `CONTIKI` in `firmware/Makefile` and `baseline/Makefile` to your Contiki-NG path if it differs from the default.
+Both `firmware/Makefile` and `baseline/Makefile` default to `CONTIKI ?= $(HOME)/contiki-ng`; set `CONTIKI` to your Contiki-NG path if it is elsewhere.
 
 ## Fixed-range suite (`fixed-range-z1`)
 

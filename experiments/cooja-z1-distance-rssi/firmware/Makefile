@@ -5,5 +5,5 @@ MAKE_MAC = MAKE_MAC_CSMA
 MAKE_NET = MAKE_NET_IPV6
 MAKE_ROUTING = MAKE_ROUTING_RPL_LITE
 
-CONTIKI ?= /home/ismylhakki/contiki-ng
+CONTIKI ?= $(HOME)/contiki-ng
 include $(CONTIKI)/Makefile.include
